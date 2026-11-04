@@ -5456,5 +5456,12 @@
     "tags": ["llm", "ai", "token", "agent", "proxy", "claude"],
     "url": "https://github.com/rtk-ai/rtk",
     "lang": "Rust"
+  },
+  {
+    "name": "duti",
+    "description": "set default applications for file types and URL schemes on macOS",
+    "tags": ["macos", "default-app", "file-association", "uti", "url-scheme"],
+    "url": "https://github.com/moretension/duti",
+    "lang": "C"
   }
 ]
