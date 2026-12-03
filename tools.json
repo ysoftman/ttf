@@ -5463,5 +5463,12 @@
     "tags": ["macos", "default-app", "file-association", "uti", "url-scheme"],
     "url": "https://github.com/moretension/duti",
     "lang": "C"
+  },
+  {
+    "name": "abtop",
+    "description": "htop-like TUI monitor for AI coding agents (Claude Code, Codex CLI sessions, tokens, context, rate limits)",
+    "tags": ["ai", "agent", "monitor", "tui", "claude", "codex", "htop"],
+    "url": "https://github.com/graykode/abtop",
+    "lang": "Rust"
   }
 ]
