@@ -5470,5 +5470,12 @@
     "tags": ["ai", "agent", "monitor", "tui", "claude", "codex", "htop"],
     "url": "https://github.com/graykode/abtop",
     "lang": "Rust"
+  },
+  {
+    "name": "swarmy",
+    "description": "real-time TUI analytics dashboard for AI coding agents (Claude Code, Codex, Antigravity sessions, subagents, context, token spend, rate limits)",
+    "tags": ["ai", "agent", "monitor", "tui", "claude", "codex", "htop"],
+    "url": "https://github.com/koorchik/swarmy",
+    "lang": "Rust"
   }
 ]
