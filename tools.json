@@ -5477,5 +5477,12 @@
     "tags": ["ai", "agent", "monitor", "tui", "claude", "codex", "htop"],
     "url": "https://github.com/koorchik/swarmy",
     "lang": "Rust"
+  },
+  {
+    "name": "superseedr",
+    "description": "bittorrent client TUI with swarm analytics, heatmaps, themes, magnet links, RSS feeds and VPN-aware Docker setup",
+    "tags": ["torrent", "bittorrent", "download", "tui", "p2p"],
+    "url": "https://github.com/Jagalite/superseedr",
+    "lang": "Rust"
   }
 ]
