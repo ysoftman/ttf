@@ -2240,6 +2240,13 @@
     "lang": "Go"
   },
   {
+    "name": "tsc",
+    "description": "typescript compiler and type checker with built-in language server (--lsp)",
+    "tags": ["typescript", "ts", "compiler", "type-check", "lsp"],
+    "url": "https://github.com/microsoft/TypeScript",
+    "lang": "Go"
+  },
+  {
     "name": "gotestsum",
     "description": "go test runner with rich output",
     "tags": ["go", "test", "test-runner"],
