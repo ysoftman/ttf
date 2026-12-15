@@ -2307,7 +2307,7 @@
     "description": "kafka cli with tui",
     "tags": ["kafka", "message", "tui"],
     "url": "https://github.com/birdayz/kaf",
-    "lang": "Go"
+    "lang": "Rust"
   },
   {
     "name": "lefthook",
