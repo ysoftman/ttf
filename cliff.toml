@@ -27,13 +27,17 @@ All notable changes to this project will be documented in this file.
 # See https://keats.github.io/tera/#getting-started
 body = """
 {% if version %}\
-    ## [{{ version | trim_start_matches(pat="v") }}] - {{ timestamp | date(format="%Y-%m-%d") }}
+    {% if previous.version %}\
+        ## [{{ version | trim_start_matches(pat="v") }}](<REPO>/compare/{{ previous.version }}...{{ version }}) - {{ timestamp | date(format="%Y-%m-%d") }}
+    {% else %}\
+        ## [{{ version | trim_start_matches(pat="v") }}](<REPO>/tree/{{ version }}) - {{ timestamp | date(format="%Y-%m-%d") }}
+    {% endif %}\
 {% else %}\
-    ## [unreleased]
+    ## [Unreleased]
 {% endif %}\
-{% for entry in commits | commit_groups(groups=commit_parsers_groups) %}
-    ### {{ entry.group | striptags | trim | upper_first }}
-    {% for commit in entry.commits %}
+{% for group, commits in commits | group_by(attribute="group") %}
+    ### {{ group | striptags | trim | upper_first }}
+    {% for commit in commits %}
         - {% if commit.scope %}*({{ commit.scope }})* {% endif %}\
             {% if commit.breaking %}[**breaking**] {% endif %}\
             {{ commit.message | split(pat="\n") | first | trim | upper_first }} \
@@ -70,38 +74,49 @@ commit_preprocessors = [
   # Old commits sometimes folded the version bump into a change:
   # "add biome.json and bump version to 0.1.9" -> "add biome.json"
   { pattern = '\s+and bump version to v?[0-9]+(\.[0-9]+)*', replace = "" },
+  # Collapse repeated spaces (markdown MD064).
+  { pattern = ' {2,}', replace = " " },
+  # Wrap @name in backticks so a GitHub Release does not mention a user.
+  { pattern = '(^|\s)@([A-Za-z0-9][A-Za-z0-9-]*)', replace = '${1}`@${2}`' },
 ]
 # Prevent commits that are breaking from being excluded by commit parsers.
 protect_breaking_commits = true
 # An array of regex based parsers for extracting data from the commit message.
 # Parsers are tried in order and the first match wins.
-# The group order in the changelog follows the order of the groups below.
+# Groups are ordered by the number in their leading HTML comment
+# (same groups and emoji as ysoftman/ysoftman.github.io).
 commit_parsers = [
-  # --- conventional commits: type(scope)!: description ---
-  { message = '^feat(\(.+\))?!?:', group = "<!-- 0 -->Features" },
-  { message = '^fix(\(.+\))?!?:', group = "<!-- 1 -->Bug Fixes" },
-  { message = '^refactor(\(.+\))?!?:', group = "<!-- 2 -->Refactor" },
-  { message = '^docs?(\(.+\))?!?:', group = "<!-- 3 -->Documentation" },
-  { message = '^perf(\(.+\))?!?:', group = "<!-- 4 -->Performance" },
-  { message = '^style(\(.+\))?!?:', group = "<!-- 5 -->Styling" },
-  { message = '^test(\(.+\))?!?:', group = "<!-- 6 -->Testing" },
+  # --- skipped: version bumps, merges, the initial commit ---
   { message = '^chore\(release\)', skip = true },
-  { message = '^chore\(deps.*\)', skip = true },
-  { message = '^(chore|ci|build)(\(.+\))?!?:', group = "<!-- 7 -->Miscellaneous Tasks" },
-  { message = '^revert(\(.+\))?!?:', group = "<!-- 9 -->Revert" },
+  { message = '^bump version to', skip = true },
+  { message = '^Initial commit', skip = true },
+  { message = '^Merge ', skip = true },
+
+  # --- conventional commits: type(scope)!: description ---
+  { message = '^feat(\(.+\))?!?:', group = "<!-- 00 -->🚀 Features" },
+  { message = '^fix(\(.+\))?!?:', group = "<!-- 01 -->🐛 Bug Fixes" },
+  { message = '^refactor(\(.+\))?!?:', group = "<!-- 03 -->🚜 Refactor" },
+  { message = '^perf(\(.+\))?!?:', group = "<!-- 05 -->⚡ Performance" },
+  { message = '^style(\(.+\))?!?:', group = "<!-- 06 -->🎨 Styling" },
+  { message = '^docs?(\(.+\))?!?:', group = "<!-- 07 -->📚 Documentation" },
+  { message = '^test(\(.+\))?!?:', group = "<!-- 08 -->🧪 Testing" },
+  { message = '^chore\(deps.*\)!?:', group = "<!-- 09 -->📦 Dependencies" },
+  { message = '^(chore|ci|build)(\(.+\))?!?:', group = "<!-- 10 -->⚙️ Miscellaneous" },
+  # also matches the default `git revert` message: Revert "..."
+  { message = '(?i)^revert', group = "<!-- 11 -->◀️ Revert" },
 
   # --- free-form commits (before conventional commits were adopted) ---
-  { message = '^Initial commit', skip = true },
-  { message = '^bump version to', skip = true },
   # `message` includes the body, and `.` does not cross newlines,
   # so `^.*` keeps the file name checks on the subject line only.
-  { message = '(?i)^.*\breadme\b', group = "<!-- 3 -->Documentation" },
-  { message = '^(cargo fmt|reformat)\b', group = "<!-- 5 -->Styling" },
-  { message = '(?i)^.*(cargo\.(toml|lock)|biome\.json)|^rename crate\b', group = "<!-- 7 -->Miscellaneous Tasks" },
-  { message = '^(fix|handle)\b', group = "<!-- 1 -->Bug Fixes" },
-  { message = '^(refactor|split)\b', group = "<!-- 2 -->Refactor" },
-  { message = '^(add|show|embed|apply|boost)\b', group = "<!-- 0 -->Features" },
-  { message = '.*', group = "<!-- 10 -->Other" },
+  { message = '(?i)^.*\breadme\b', group = "<!-- 07 -->📚 Documentation" },
+  { message = '^(cargo fmt|reformat)\b', group = "<!-- 06 -->🎨 Styling" },
+  { message = '(?i)^.*(cargo\.(toml|lock)|biome\.json)|^rename crate\b', group = "<!-- 10 -->⚙️ Miscellaneous" },
+  { message = '^(add|show|embed|boost)\b', group = "<!-- 00 -->🚀 Features" },
+  { message = '^(fix|handle)\b', group = "<!-- 01 -->🐛 Bug Fixes" },
+  { message = '^(update|change|apply|translate)\b', group = "<!-- 02 -->🔧 Changes" },
+  { message = '^(refactor|split)\b', group = "<!-- 03 -->🚜 Refactor" },
+  { message = '^(remove|delete|drop)\b', group = "<!-- 04 -->🗑️ Removed" },
+  { message = '.*', group = "<!-- 12 -->💼 Other" },
 ]
 # Exclude commits that are not matched by any commit parser.
 filter_commits = false
@@ -119,7 +134,7 @@ topo_order = false
 topo_order_commits = true
 # Order of commits in each group/release within the changelog.
 # Allowed values: newest, oldest
-sort_commits = "newest"
+sort_commits = "oldest"
 # Process submodules commits
 recurse_submodules = false
 
