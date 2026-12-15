@@ -1,0 +1,43 @@
+name: release
+
+# Create a GitHub Release with git-cliff notes when a version tag is pushed.
+on:
+  push:
+    tags:
+      - "v[0-9]*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # git-cliff needs the full history and tags to find the previous release
+          fetch-depth: 0
+
+      - name: Generate release notes
+        id: git-cliff
+        uses: orhun/git-cliff-action@v4
+        with:
+          config: cliff.toml
+          # --current: only the release of the pushed tag
+          # --strip all: drop the changelog header and footer
+          args: --verbose --current --strip all
+        env:
+          OUTPUT: RELEASE_NOTES.md
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          NOTES: ${{ steps.git-cliff.outputs.changelog }}
+        run: |
+          # update the notes when the workflow is re-run for the same tag
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --title "$TAG" --notes-file "$NOTES"
+          else
+            gh release create "$TAG" --title "$TAG" --notes-file "$NOTES" --verify-tag
+          fi
