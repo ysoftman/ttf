@@ -1025,6 +1025,13 @@
     "lang": "Rust"
   },
   {
+    "name": "ty",
+    "description": "fast python type checker with built-in language server (ty server)",
+    "tags": ["python", "type-check", "lint", "lsp"],
+    "url": "https://github.com/astral-sh/ty",
+    "lang": "Rust"
+  },
+  {
     "name": "rumdl",
     "description": "markdown linter and formatter",
     "tags": ["markdown", "lint", "format"],
