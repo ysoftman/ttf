@@ -2465,6 +2465,13 @@
     "lang": "Go"
   },
   {
+    "name": "sops",
+    "description": "encrypt values in yaml/json/env/ini secret files with age, pgp or cloud kms",
+    "tags": ["secret", "encryption", "yaml", "json", "age", "kms"],
+    "url": "https://github.com/getsops/sops",
+    "lang": "Go"
+  },
+  {
     "name": "atac",
     "description": "postman like API client in terminal",
     "tags": ["api", "client", "tui"],
