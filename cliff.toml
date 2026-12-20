@@ -94,29 +94,29 @@ commit_parsers = [
 
   # --- conventional commits: type(scope)!: description ---
   { message = '^feat(\(.+\))?!?:', group = "<!-- 00 -->🚀 Features" },
-  { message = '^fix(\(.+\))?!?:', group = "<!-- 01 -->🐛 Bug Fixes" },
-  { message = '^refactor(\(.+\))?!?:', group = "<!-- 03 -->🚜 Refactor" },
+  { message = '^fix(\(.+\))?!?:', group = "<!-- 02 -->🐛 Bug Fixes" },
+  { message = '^refactor(\(.+\))?!?:', group = "<!-- 06 -->🚜 Refactor" },
   { message = '^perf(\(.+\))?!?:', group = "<!-- 05 -->⚡ Performance" },
-  { message = '^style(\(.+\))?!?:', group = "<!-- 06 -->🎨 Styling" },
-  { message = '^docs?(\(.+\))?!?:', group = "<!-- 07 -->📚 Documentation" },
-  { message = '^test(\(.+\))?!?:', group = "<!-- 08 -->🧪 Testing" },
-  { message = '^chore\(deps.*\)!?:', group = "<!-- 09 -->📦 Dependencies" },
-  { message = '^(chore|ci|build)(\(.+\))?!?:', group = "<!-- 10 -->⚙️ Miscellaneous" },
+  { message = '^style(\(.+\))?!?:', group = "<!-- 07 -->🎨 Styling" },
+  { message = '^docs?(\(.+\))?!?:', group = "<!-- 08 -->📚 Documentation" },
+  { message = '^test(\(.+\))?!?:', group = "<!-- 09 -->🧪 Testing" },
+  { message = '^chore\(deps.*\)!?:', group = "<!-- 10 -->📦 Dependencies" },
+  { message = '^(chore|ci|build)(\(.+\))?!?:', group = "<!-- 11 -->⚙️ Miscellaneous Tasks" },
   # also matches the default `git revert` message: Revert "..."
-  { message = '(?i)^revert', group = "<!-- 11 -->◀️ Revert" },
+  { message = '(?i)^revert', group = "<!-- 12 -->◀️ Revert" },
 
   # --- free-form commits (before conventional commits were adopted) ---
   # `message` includes the body, and `.` does not cross newlines,
   # so `^.*` keeps the file name checks on the subject line only.
-  { message = '(?i)^.*\breadme\b', group = "<!-- 07 -->📚 Documentation" },
-  { message = '^(cargo fmt|reformat)\b', group = "<!-- 06 -->🎨 Styling" },
-  { message = '(?i)^.*(cargo\.(toml|lock)|biome\.json)|^rename crate\b', group = "<!-- 10 -->⚙️ Miscellaneous" },
+  { message = '(?i)^.*\breadme\b', group = "<!-- 08 -->📚 Documentation" },
+  { message = '^(cargo fmt|reformat)\b', group = "<!-- 07 -->🎨 Styling" },
+  { message = '(?i)^.*(cargo\.(toml|lock)|biome\.json)|^rename crate\b', group = "<!-- 11 -->⚙️ Miscellaneous Tasks" },
   { message = '^(add|show|embed|boost)\b', group = "<!-- 00 -->🚀 Features" },
-  { message = '^(fix|handle)\b', group = "<!-- 01 -->🐛 Bug Fixes" },
-  { message = '^(update|change|apply|translate)\b', group = "<!-- 02 -->🔧 Changes" },
-  { message = '^(refactor|split)\b', group = "<!-- 03 -->🚜 Refactor" },
-  { message = '^(remove|delete|drop)\b', group = "<!-- 04 -->🗑️ Removed" },
-  { message = '.*', group = "<!-- 12 -->💼 Other" },
+  { message = '^(fix|handle)\b', group = "<!-- 02 -->🐛 Bug Fixes" },
+  { message = '^(update|change|apply|translate)\b', group = "<!-- 01 -->✨ Improvements" },
+  { message = '^(refactor|split)\b', group = "<!-- 06 -->🚜 Refactor" },
+  { message = '^(remove|delete|drop)\b', group = "<!-- 03 -->🗑️ Removed" },
+  { message = '.*', group = "<!-- 13 -->💼 Other" },
 ]
 # Exclude commits that are not matched by any commit parser.
 filter_commits = false
