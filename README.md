@@ -62,6 +62,11 @@ cargo publish
 git tag -a v0.1.16 -m v0.1.16
 git push origin v0.1.16
 
+# copy the notes of the latest tag to the clipboard, without the changelog header and footer (macOS)
+git cliff --strip all --latest | pbcopy
+# to fix the notes, replace the GitHub Release notes with the clipboard (edit it first if needed)
+gh release edit v0.1.16 --notes "$(pbpaste)"
+
 # preview the changelog locally (requires git-cliff)
 git cliff --unreleased
 ```
