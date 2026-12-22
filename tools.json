@@ -2696,6 +2696,13 @@
     "lang": "Rust"
   },
   {
+    "name": "iris",
+    "description": "inline IntelliSense-like shell autocomplete from aliases and history, with optional ai suggestions",
+    "tags": ["shell", "autocomplete", "history", "ai"],
+    "url": "https://github.com/versenilvis/IRIS",
+    "lang": "Go"
+  },
+  {
     "name": "glab-tui",
     "description": "a TUI to manage GitLab and GitHub projects",
     "tags": ["gitlab", "github", "git", "tui"],
