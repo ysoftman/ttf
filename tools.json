@@ -998,7 +998,7 @@
   {
     "name": "cargo-watch",
     "description": "auto rebuild on source change",
-    "tags": ["rust", "build", "watch"],
+    "tags": ["rust", "build", "watch", "auto-run"],
     "url": "https://github.com/watchexec/cargo-watch",
     "lang": "Rust",
     "archived": true
@@ -1359,6 +1359,13 @@
     "tags": ["watch", "auto-run"],
     "url": "",
     "lang": ""
+  },
+  {
+    "name": "watchexec",
+    "description": "run or restart commands when files change, respecting gitignore",
+    "tags": ["watch", "auto-run"],
+    "url": "https://github.com/watchexec/watchexec",
+    "lang": "Rust"
   },
   {
     "name": "eslint",
@@ -4066,7 +4073,7 @@
   {
     "name": "bacon",
     "description": "background rust code checker",
-    "tags": ["rust", "cargo", "check", "watch"],
+    "tags": ["rust", "cargo", "check", "watch", "auto-run"],
     "url": "https://github.com/Canop/bacon",
     "lang": "Rust"
   },
