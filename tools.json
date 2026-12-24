@@ -2172,7 +2172,7 @@
   {
     "name": "air",
     "description": "go hot reload dev server",
-    "tags": ["go", "reload", "hot-reload", "development"],
+    "tags": ["go", "reload", "hot-reload", "development", "watch", "auto-run"],
     "url": "https://github.com/air-verse/air",
     "lang": "Go"
   },
